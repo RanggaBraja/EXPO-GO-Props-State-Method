@@ -1,96 +1,35 @@
-import React, { useState } from 'react';
-import { View, Text, Button, TextInput, StyleSheet } from 'react-native';
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import TugasScreen from './screens/TugasScreen';
+import AboutScreen from './screens/AboutScreen';
+import { Ionicons } from '@expo/vector-icons';
 
-// 🔸 Komponen dengan Props
-const Message = (props) => {
-  return (
-    <Text style={styles.textMessage}>{props.text}</Text>
-  );
-};
+const Tab = createBottomTabNavigator();
 
 export default function App() {
-  // 🔹 State untuk menampilkan atau menyembunyikan teks Hello World
-  const [showMessage, setShowMessage] = useState(false);
-
-  // 🔹 State untuk input dan hasil submit
-  const [inputText, setInputText] = useState('');
-  const [submittedText, setSubmittedText] = useState('');
-
-  // 🔹 Method untuk toggle teks Hello World
-  const toggleMessage = () => {
-    setShowMessage(!showMessage);
-  };
-
-  // 🔹 Method untuk handle submit input
-  const handleSubmit = () => {
-    setSubmittedText(inputText);
-    setInputText('');
-  };
-
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tugas Props, State, dan Method</Text>
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          tabBarIcon: ({ color, size }) => {
+            let iconName;
 
-      {showMessage && <Message text="Hello World!" />}
-      <Button
-        title={showMessage ? "Sembunyikan" : "Tampilkan"}
-        onPress={toggleMessage}
-      />
+            if (route.name === 'Tugas') {
+              iconName = 'ios-list';
+            } else if (route.name === 'Tentang') {
+              iconName = 'information-circle';
+            }
 
-      <View style={styles.inputSection}>
-        <TextInput
-          style={styles.input}
-          placeholder="Ketik sesuatu..."
-          value={inputText}
-          onChangeText={(text) => setInputText(text)}
-        />
-        <Button title="Submit" onPress={handleSubmit} />
-
-        {submittedText !== '' && (
-          <Text style={styles.outputText}>Teks yang diketik: {submittedText}</Text>
-        )}
-      </View>
-    </View>
+            return <Ionicons name={iconName} size={size} color={color} />;
+          },
+          tabBarActiveTintColor: '#007AFF',
+          tabBarInactiveTintColor: 'gray',
+        })}
+      >
+        <Tab.Screen name="Tugas" component={TugasScreen} />
+        <Tab.Screen name="Tentang" component={AboutScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
-
-// 🔹 Styling
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f0f5f9',
-    padding: 20,
-  },
-  title: {
-    fontSize: 22,
-    marginBottom: 20,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  textMessage: {
-    fontSize: 20,
-    marginVertical: 10,
-    color: '#007AFF',
-  },
-  inputSection: {
-    marginTop: 40,
-    width: '100%',
-    alignItems: 'center',
-  },
-  input: {
-    width: '80%',
-    borderWidth: 1,
-    borderColor: '#aaa',
-    borderRadius: 8,
-    padding: 10,
-    marginBottom: 10,
-    backgroundColor: '#fff',
-  },
-  outputText: {
-    marginTop: 10,
-    fontSize: 16,
-    color: '#333',
-  },
-});
